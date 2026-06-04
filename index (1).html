@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Luciana Treves — Diseñadora Gráfica</title>
+  <meta name="description" content="Portfolio de Luciana Treves, diseñadora gráfica freelance en Monte Grande, Buenos Aires. Branding, tipografía, editorial y redes sociales." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;700;900&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --black: #111111;
+      --mid: #888888;
+      --light: #cccccc;
+      --border: #dddddd;
+      --bg: #ffffff;
+      --accent: #D4FF00;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--black);
+      min-height: 100vh;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 40px;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 0.5px solid var(--border);
+    }
+    .nav-brand {
+      font-weight: 800;
+      font-size: 13px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      color: var(--black);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .nav-brand::before {
+      content: '';
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      flex-shrink: 0;
+    }
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: opacity 0.2s;
+    }
+    .nav-links a:hover { opacity: 0.35; }
+    .nav-links a.active { color: var(--black); border-bottom: 1.5px solid var(--accent); padding-bottom: 1px; }
+
+    .project-item:hover .proj-arrow { color: var(--accent); }
+    .project-item:hover { opacity: 1; }
+    .project-item:hover .proj-name { opacity: 0.5; }
+
+    /* hamburger */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+    .hamburger span {
+      display: block;
+      width: 22px;
+      height: 1px;
+      background: var(--black);
+      transition: all 0.3s;
+    }
+    .mobile-menu {
+      display: none;
+      position: fixed;
+      top: 57px; left: 0; right: 0;
+      background: #fff;
+      border-bottom: 0.5px solid var(--border);
+      z-index: 99;
+      padding: 16px 40px 20px;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      text-decoration: none;
+      color: var(--black);
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* ─── SECTIONS ─── */
+    section {
+      padding-top: 57px; /* nav offset */
+      min-height: 100vh;
+    }
+
+    /* ─── HOME ─── */
+    #home {
+      display: flex;
+      flex-direction: column;
+    }
+    .hero {
+      padding: 72px 40px 0;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      border-bottom: 0.5px solid var(--border);
+      padding-bottom: 16px;
+    }
+    .hero-label {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+    .hero-year {
+      font-size: 11px;
+      color: var(--light);
+    }
+    .hero-title {
+      font-size: clamp(64px, 10vw, 110px);
+      font-weight: 800;
+      line-height: 0.88;
+      letter-spacing: -0.03em;
+      padding: 32px 0 0;
+    }
+    .hero-title em {
+      font-family: 'Geist', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-weight: 300;
+      font-style: normal;
+      font-size: 0.92em;
+      letter-spacing: -0.04em;
+    }
+    .hero-sub {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--mid);
+      padding: 24px 0 0;
+      text-transform: uppercase;
+    }
+
+    /* home selected projects */
+    .home-proj-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 64px 40px 0;
+    }
+    .small-label {
+      font-size: 10px;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .see-all {
+      font-size: 11px;
+      color: var(--mid);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .see-all:hover { opacity: 0.4; }
+
+    /* ─── PROJECT LIST ─── */
+    .project-list {
+      padding: 8px 40px 0;
+    }
+    .project-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 0;
+      border-bottom: 0.5px solid var(--border);
+      cursor: pointer;
+      gap: 16px;
+      text-decoration: none;
+      color: var(--black);
+      transition: opacity 0.2s;
+    }
+    .project-item:hover { opacity: 0.35; }
+    .proj-left {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .proj-arrow { font-size: 13px; color: var(--light); }
+    .proj-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+    .proj-name {
+      font-size: clamp(15px, 2vw, 18px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .proj-right {
+      display: flex;
+      gap: 24px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .proj-tag {
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      color: var(--mid);
+      text-transform: uppercase;
+    }
+    .proj-year { font-size: 11px; color: var(--light); }
+
+    /* home footer strip */
+    .home-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      padding: 56px 40px 40px;
+      margin-top: 48px;
+      border-top: 0.5px solid var(--border);
+    }
+    .home-foot p {
+      font-size: 11px;
+      color: var(--mid);
+      max-width: 280px;
+      line-height: 1.9;
+      letter-spacing: 0.02em;
+    }
+    .home-foot p strong {
+      background: var(--accent);
+      color: var(--black);
+      padding: 1px 7px;
+      border-radius: 3px;
+      font-size: 10px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+    .home-foot a {
+      font-size: 11px;
+      color: var(--mid);
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .home-foot a:hover { opacity: 0.4; }
+
+    /* ─── PROJECTS PAGE ─── */
+    #proyectos {
+      padding-top: 57px;
+    }
+    .page-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 56px 40px 0;
+      border-bottom: 0.5px solid var(--border);
+      padding-bottom: 12px;
+    }
+    .page-title {
+      font-size: clamp(44px, 7vw, 80px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+    }
+    .page-title sup {
+      font-size: 14px;
+      font-weight: 400;
+      color: var(--mid);
+      vertical-align: super;
+      letter-spacing: 0;
+    }
+    .filter-bar {
+      display: flex;
+      gap: 8px;
+      padding: 14px 40px;
+      border-bottom: 0.5px solid var(--border);
+      font-size: 11px;
+      color: var(--mid);
+      letter-spacing: 0.06em;
+    }
+    .filter-bar strong { color: var(--black); font-weight: 700; }
+
+    /* ─── ABOUT ─── */
+    #sobre {
+      padding-top: 57px;
+    }
+    .about-inner {
+      padding: 56px 40px 64px;
+    }
+    .about-top {
+      border-bottom: 0.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 52px;
+    }
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 52px;
+    }
+    .about-text {
+      font-family: 'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      font-size: 18px;
+      line-height: 1.6;
+      color: var(--black);
+      font-weight: 300;
+    }
+    .about-text em { font-style: normal; color: #666; font-weight: 400; }
+    .skills-block { margin-top: 44px; }
+    .skills-label {
+      font-size: 10px;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .skills-list { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill-tag {
+      border: 0.5px solid var(--border);
+      padding: 6px 14px;
+      font-size: 10px;
+      letter-spacing: 0.07em;
+      border-radius: 20px;
+      text-transform: uppercase;
+    }
+    .skill-tag:first-child {
+      background: var(--accent);
+      border-color: var(--accent);
+      font-weight: 700;
+    }
+    .about-rows {}
+    .about-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 14px 0;
+      border-bottom: 0.5px solid var(--border);
+      font-size: 12px;
+      gap: 16px;
+    }
+    .about-row-label {
+      color: var(--mid);
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-size: 10px;
+      flex-shrink: 0;
+    }
+    .about-row-val {
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      font-size: 13px;
+      text-align: right;
+    }
+    .about-row-val a {
+      color: var(--black);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    /* ─── CONTACT ─── */
+    #contacto {
+      padding-top: 57px;
+    }
+    .contact-inner {
+      padding: 56px 40px 64px;
+    }
+    .contact-heading {
+      font-size: clamp(44px, 7vw, 80px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      border-bottom: 0.5px solid var(--border);
+      padding-bottom: 12px;
+      margin-bottom: 48px;
+    }
+    .contact-links {}
+    .contact-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 20px 0;
+      border-bottom: 0.5px solid var(--border);
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.2s;
+      letter-spacing: -0.01em;
+      text-decoration: none;
+      color: var(--black);
+    }
+    .contact-link:hover { opacity: 1; background: var(--accent); padding-left: 12px; padding-right: 12px; margin: 0 -12px; border-radius: 4px; }
+    .link-arrow { font-size: 14px; color: var(--mid); font-weight: 400; }
+    .contact-foot {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 48px;
+      font-size: 10px;
+      color: var(--mid);
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(18px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up {
+      animation: fadeUp 0.55s cubic-bezier(0.16,1,0.3,1) both;
+    }
+    .delay-1 { animation-delay: 0.08s; }
+    .delay-2 { animation-delay: 0.16s; }
+    .delay-3 { animation-delay: 0.24s; }
+    .delay-4 { animation-delay: 0.32s; }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 680px) {
+      nav { padding: 16px 20px; }
+      .nav-links { display: none; }
+      .hamburger { display: flex; }
+      .mobile-menu { padding: 16px 20px 20px; }
+
+      .hero { padding: 48px 20px 0; }
+      .home-proj-header { padding: 48px 20px 0; }
+      .project-list { padding: 8px 20px 0; }
+      .home-foot { padding: 40px 20px 36px; flex-direction: column; gap: 16px; }
+      .page-header { padding: 40px 20px 0; }
+      .filter-bar { padding: 12px 20px; }
+      .about-inner { padding: 40px 20px 48px; }
+      .about-grid { grid-template-columns: 1fr; gap: 36px; }
+      .contact-inner { padding: 40px 20px 48px; }
+      .proj-tag { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#home" class="nav-brand">Luciana Treves</a>
+    <ul class="nav-links">
+      <li><a href="#home">Inicio</a></li>
+      <li><a href="#proyectos">Proyectos</a></li>
+      <li><a href="#sobre">Sobre mí</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+    <button class="hamburger" onclick="toggleMenu()" aria-label="Menú">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#home" onclick="closeMenu()">Inicio</a>
+    <a href="#proyectos" onclick="closeMenu()">Proyectos</a>
+    <a href="#sobre" onclick="closeMenu()">Sobre mí</a>
+    <a href="#contacto" onclick="closeMenu()">Contacto</a>
+  </div>
+
+  <!-- ═══ HOME ═══ -->
+  <section id="home">
+    <div class="hero fade-up">
+      <div class="hero-top">
+        <span class="hero-label">Diseñadora Gráfica — Monte Grande, Buenos Aires</span>
+        <span class="hero-year">2025</span>
+      </div>
+      <h1 class="hero-title">LUCIANA<br><em>Treves.</em></h1>
+      <p class="hero-sub">Branding · Tipografía · Editorial · Redes Sociales · UX/UI</p>
+    </div>
+
+    <div class="home-proj-header fade-up delay-1">
+      <span class="small-label">Proyectos seleccionados</span>
+      <a href="#proyectos" class="see-all">Ver todos →</a>
+    </div>
+
+    <div class="project-list fade-up delay-2">
+      <a class="project-item" href="https://www.behance.net/gallery/236427055/Festival-Dantescas_DG-II" target="_blank" rel="noopener">
+        <div class="proj-left">
+          <span class="proj-arrow">→</span>
+          <div class="proj-dot" style="background:#111;"></div>
+          <span class="proj-name">Festival Dantescas</span>
+        </div>
+        <div class="proj-right">
+          <span class="proj-tag">Diseño Gráfico II</span>
+          <span class="proj-year">2025</span>
+        </div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/218184949/Hyperfuente-Tipografia-II-Longinotti-2024" target="_blank" rel="noopener">
+        <div class="proj-left">
+          <span class="proj-arrow">→</span>
+          <div class="proj-dot" style="background:#444;"></div>
+          <span class="proj-name">Hyperfuente</span>
+        </div>
+        <div class="proj-right">
+          <span class="proj-tag">Tipografía II</span>
+          <span class="proj-year">2024</span>
+        </div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/127619619/Redes-sociales-Lumen-Life" target="_blank" rel="noopener">
+        <div class="proj-left">
+          <span class="proj-arrow">→</span>
+          <div class="proj-dot" style="background:#999;"></div>
+          <span class="proj-name">Redes Sociales · Lumen Life</span>
+        </div>
+        <div class="proj-right">
+          <span class="proj-tag">Redes Sociales</span>
+          <span class="proj-year">2022</span>
+        </div>
+      </a>
+    </div>
+
+    <div class="home-foot fade-up delay-3">
+      <p>Estudiante y freelancer <strong>disponible</strong> para colaboraciones y proyectos — 2025</p>
+      <a href="#contacto">Contacto →</a>
+    </div>
+  </section>
+
+  <!-- ═══ PROYECTOS ═══ -->
+  <section id="proyectos">
+    <div class="page-header">
+      <h2 class="page-title">PROYECTOS<sup>(10)</sup></h2>
+    </div>
+    <div class="filter-bar">
+      Mostrando: <strong>Todos</strong> &nbsp;·&nbsp; Orden: <strong>Más recientes</strong>
+    </div>
+    <div class="project-list">
+      <a class="project-item" href="https://www.behance.net/gallery/236427055/Festival-Dantescas_DG-II" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#111;"></div><span class="proj-name">Festival Dantescas</span></div>
+        <div class="proj-right"><span class="proj-tag">Diseño Gráfico II</span><span class="proj-year">2025</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/218184949/Hyperfuente-Tipografia-II-Longinotti-2024" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#222;"></div><span class="proj-name">Hyperfuente</span></div>
+        <div class="proj-right"><span class="proj-tag">Tipografía II</span><span class="proj-year">2024</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/216554237/Diseno-para-Redes-Sociales02" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#333;"></div><span class="proj-name">Diseño para Redes Sociales .02</span></div>
+        <div class="proj-right"><span class="proj-tag">Redes Sociales</span><span class="proj-year">2024</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/216554017/Diseno-para-Redes-Sociales" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#555;"></div><span class="proj-name">Diseño para Redes Sociales</span></div>
+        <div class="proj-right"><span class="proj-tag">Redes Sociales</span><span class="proj-year">2024</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/191165075/Poster-Tipografico-TP5-Cosgaya-2023" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#666;"></div><span class="proj-name">Póster Tipográfico TP5 · Cosgaya</span></div>
+        <div class="proj-right"><span class="proj-tag">Tipografía</span><span class="proj-year">2023</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/190338701/Poster-Tipografico-TPII-Cosgaya-I" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#777;"></div><span class="proj-name">Póster Tipográfico TP.II · Cosgaya</span></div>
+        <div class="proj-right"><span class="proj-tag">Tipografía</span><span class="proj-year">2023</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/161241303/Disenos-para-RRSS-Huertas-del-Pilar-Agencia-DT" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#888;"></div><span class="proj-name">Huertas del Pilar · Agencia DT</span></div>
+        <div class="proj-right"><span class="proj-tag">Redes Sociales</span><span class="proj-year">2022</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/161240733/Diseno-para-redes-sociales-Catterbike-Agencia-DT" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#999;"></div><span class="proj-name">Catterbike · Agencia DT</span></div>
+        <div class="proj-right"><span class="proj-tag">Redes Sociales</span><span class="proj-year">2022</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/130385295/UXUI-Morlaco" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#aaa;"></div><span class="proj-name">UX/UI · Morlaco</span></div>
+        <div class="proj-right"><span class="proj-tag">UX / UI</span><span class="proj-year">2022</span></div>
+      </a>
+      <a class="project-item" href="https://www.behance.net/gallery/127619619/Redes-sociales-Lumen-Life" target="_blank" rel="noopener">
+        <div class="proj-left"><span class="proj-arrow">→</span><div class="proj-dot" style="background:#bbb;"></div><span class="proj-name">Redes Sociales · Lumen Life</span></div>
+        <div class="proj-right"><span class="proj-tag">Redes Sociales</span><span class="proj-year">2022</span></div>
+      </a>
+    </div>
+  </section>
+
+  <!-- ═══ SOBRE MÍ ═══ -->
+  <section id="sobre">
+    <div class="about-inner">
+      <div class="about-top">
+        <h2 class="page-title">SOBRE MÍ</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <p class="about-text">Estudiante y freelancer de diseño gráfico en Argentina. <em>En mi carrera siempre busco comunicar con claridad, colaboración y precisión.</em></p>
+          <div class="skills-block">
+            <p class="skills-label">Herramientas & disciplinas</p>
+            <div class="skills-list">
+              <span class="skill-tag">Illustrator</span>
+              <span class="skill-tag">InDesign</span>
+              <span class="skill-tag">Photoshop</span>
+              <span class="skill-tag">Figma</span>
+              <span class="skill-tag">Tipografía</span>
+              <span class="skill-tag">Branding</span>
+              <span class="skill-tag">Editorial</span>
+              <span class="skill-tag">Redes Sociales</span>
+              <span class="skill-tag">UX / UI</span>
+            </div>
+          </div>
+        </div>
+        <div class="about-rows">
+          <div class="about-row">
+            <span class="about-row-label">Nombre</span>
+            <span class="about-row-val">Luciana Treves</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-label">Ubicación</span>
+            <span class="about-row-val">Monte Grande, Buenos Aires</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-label">Situación</span>
+            <span class="about-row-val">Estudiante · Freelance</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-label">Especialidad</span>
+            <span class="about-row-val">Gráfico · Tipografía · RR.SS</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-label">Disponibilidad</span>
+            <span class="about-row-val">Proyectos — 2025</span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-label">LinkedIn</span>
+            <span class="about-row-val"><a href="https://www.linkedin.com/in/luciana-treves-a6849a133/" target="_blank" rel="noopener">Ver perfil ↗</a></span>
+          </div>
+          <div class="about-row">
+            <span class="about-row-label">Behance</span>
+            <span class="about-row-val"><a href="https://www.behance.net/lucianatreves" target="_blank" rel="noopener">lucianatreves ↗</a></span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ CONTACTO ═══ -->
+  <section id="contacto">
+    <div class="contact-inner">
+      <h2 class="contact-heading">CONTACTO</h2>
+      <div class="contact-links">
+        <a class="contact-link" href="https://www.linkedin.com/in/luciana-treves-a6849a133/" target="_blank" rel="noopener">
+          <span>LinkedIn</span><span class="link-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://www.behance.net/lucianatreves" target="_blank" rel="noopener">
+          <span>Behance</span><span class="link-arrow">↗</span>
+        </a>
+        <!-- Descomentá y editá estas líneas para agregar más contactos:
+        <a class="contact-link" href="mailto:tu@email.com">
+          <span>tu@email.com</span><span class="link-arrow">↗</span>
+        </a>
+        <a class="contact-link" href="https://instagram.com/tu_usuario" target="_blank" rel="noopener">
+          <span>Instagram</span><span class="link-arrow">↗</span>
+        </a>
+        -->
+      </div>
+      <div class="contact-foot">
+        <span>Monte Grande, Buenos Aires — 2025</span>
+        <span>Disponible para proyectos</span>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    function toggleMenu() {
+      document.getElementById('mobileMenu').classList.toggle('open');
+    }
+    function closeMenu() {
+      document.getElementById('mobileMenu').classList.remove('open');
+    }
+    // Smooth scroll for all anchor links
+    document.querySelectorAll('a[href^="#"]').forEach(a => {
+      a.addEventListener('click', e => {
+        const target = document.querySelector(a.getAttribute('href'));
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
